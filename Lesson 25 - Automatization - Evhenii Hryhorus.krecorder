@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="content-type" />
+<title>Lesson 25 - Automatization - Evhenii Hryhorus</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Check that the badge matches the number of items in the cart</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>https://rozetka.com.ua/ua/415155651/p415155651<datalist></datalist></td><td></td></tr>
+<tr><td>verifyElementNotPresent</td><td>//rz-main-header/header/div/div/ul/li/button/div<datalist></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>//*[@id="#scrollArea"]/div[1]/div[2]/rz-title-block/div/div[1]/div/h1<datalist><option>#\#scrollArea > div.product-about > div.product-about__title > rz-title-block > div > div.inner > div > h1</option><option>#scrollArea > div.product-about > div.product-about__title > rz-title-block > div > div.inner > div > h1</option><option>rz-title-block > div > div.inner > div > h1</option><option>rz-title-block > h1</option><option>//*[@id="#scrollArea"]/div[1]/div[2]/rz-title-block/div/div[1]/div/h1</option></datalist></td><td>item_name</td></tr>
+<tr><td>verifyText</td><td>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-price__wrap > rz-status-label > p<datalist><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-price__wrap > rz-status-label > p</option><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/rz-status-label/p</option></datalist></td><td>Є в наявності</td></tr>
+<tr><td>click</td><td>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[3]/rz-product-buy-btn/rz-buy-button/button<datalist></datalist></td><td></td></tr>
+<tr><td>pause</td><td>500<datalist></datalist></td><td></td></tr>
+<tr><td>verifyText</td><td>//rz-button-product-page/rz-indexed-link/a/span<datalist></datalist></td><td>${item_name}</td></tr>
+<tr><td>verifyElementPresent</td><td>//rz-main-header/header/div/div/ul/li/button/div<datalist></datalist></td><td></td></tr>
+<tr><td>verifyText</td><td>//rz-main-header/header/div/div/ul/li/button/div<datalist></datalist></td><td>1</td></tr>
+<tr><td>click</td><td>//rz-cart-counter//button[2]<datalist></datalist></td><td></td></tr>
+<tr><td>pause</td><td>500<datalist></datalist></td><td></td></tr>
+<tr><td>verifyText</td><td>//rz-main-header/header/div/div/ul/li/button/div<datalist></datalist></td><td>2</td></tr>
+<tr><td>click</td><td>//*[@id="cartProductActions0"]<datalist><option>//*[@id="cartProductActions0"]</option><option>/html/body/rz-app-root/rz-modal/rz-modal-layout/div[2]/rz-shopping-cart/div/rz-cart-purchases/ul/li/rz-cart-product/div/div[1]/rz-popup-menu/button</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>//*[@id="cartProductActions0"]/ul/li[1]/rz-trash-icon/button<datalist><option>//*[@id="cartProductActions0"]/ul/li[1]/rz-trash-icon/button</option></datalist></td><td></td></tr>
+</tbody></table>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Check that the cart shows the correct total for multiple items</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>https://rozetka.com.ua/ua/362601960/p362601960<datalist><option>https://rozetka.com.ua/ua/362601960/p362601960</option></datalist></td><td></td></tr>
+<tr><td>verifyElementNotPresent</td><td>//rz-main-header/header/div/div/ul/li/button/div<datalist><option>//rz-main-header/header/div/div/ul/li/button/div</option></datalist></td><td></td></tr>
+<tr><td>verifyText</td><td>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-price__wrap > rz-status-label > p<datalist><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-price__wrap > rz-status-label > p</option><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/rz-status-label/p</option></datalist></td><td>Є в наявності</td></tr>
+<tr><td>storeText</td><td>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p<datalist><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p[2]</option><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-price__wrap > p</option><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button</option><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p</option></datalist></td><td>price_raw</td></tr>
+<tr><td>storeEval</td><td>parseInt(storedVars['price_raw'].replace(/[^\d]/g,''), 10)<datalist><option>parseInt(storedVars['price_1_raw'].replace(/[^\d]/g,''), 10)</option><option>parseInt(storedVars['price_raw'].replace(/[^\d]/g,''), 10)</option></datalist></td><td>price</td></tr>
+<tr><td>click</td><td>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button<datalist><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button</option><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[3]/rz-product-buy-btn/rz-buy-button/button</option></datalist></td><td></td></tr>
+<tr><td>pause</td><td>500<datalist><option>500</option></datalist></td><td></td></tr>
+<tr><td>verifyElementPresent</td><td>//rz-modal-layout<datalist><option>//rz-modal-layout</option></datalist></td><td> </td></tr>
+<tr><td>type</td><td>//rz-cart-counter/div/input<datalist><option>//rz-cart-counter/div/input</option></datalist></td><td>15</td></tr>
+<tr><td>pause</td><td>500<datalist><option>500</option></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>//rz-cart-product/div/div[1]/div[4]/p<datalist><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p</option><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p[2]</option><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-price__wrap > p</option><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button</option><option>/html/body/rz-app-root/rz-modal/rz-modal-layout/div[2]/rz-shopping-cart/div/rz-cart-purchases/ul/li/rz-cart-product/div/div[1]/div[3]/rz-cart-counter/div/input</option><option>//rz-cart-product/div/div[1]/div[4]/p</option></datalist></td><td>total_item_raw</td></tr>
+<tr><td>storeEval</td><td>parseInt(storedVars['total_item_raw'].replace(/[^\d]/g,''), 10)<datalist><option>parseInt(storedVars['price_1_raw'].replace(/[^\d]/g,''), 10)</option><option>parseInt(storedVars['total_item_raw'].replace(/[^\d]/g,''), 10)</option></datalist></td><td>total_item</td></tr>
+<tr><td>storeText</td><td>//rz-shopping-cart/div/div[1]/div/div/div/span<datalist><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p</option><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p[2]</option><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-price__wrap > p</option><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button</option><option>//rz-shopping-cart/div/div[1]/div/div/div/span</option></datalist></td><td>total_cart_raw</td></tr>
+<tr><td>storeEval</td><td>parseInt(storedVars['total_cart_raw'].replace(/[^\d]/g,''), 10)<datalist><option>parseInt(storedVars['price_1_raw'].replace(/[^\d]/g,''), 10)</option><option>parseInt(storedVars['total_cart_raw'].replace(/[^\d]/g,''), 10)</option></datalist></td><td>total_cart</td></tr>
+<tr><td>verifyEval</td><td>${total_item} == (${price} * 15) && ${total_cart} == (${price} * 15)<datalist><option>${total} == (${price_1} + ${price_2})</option><option>${total} == (${price}*15)</option><option>${total_item} == (${price}*15)</option><option>${total_item} == (${price} * 15) && ${total_cart} == (${price} * 15)</option></datalist></td><td>true</td></tr>
+<tr><td>click</td><td>//*[@id="cartProductActions0"]<datalist><option>//*[@id="cartProductActions0"]</option><option>/html/body/rz-app-root/rz-modal/rz-modal-layout/div[2]/rz-shopping-cart/div/rz-cart-purchases/ul/li/rz-cart-product/div/div[1]/rz-popup-menu/button</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>//*[@id="cartProductActions0"]/ul/li[1]/rz-trash-icon/button<datalist><option>//*[@id="cartProductActions0"]/ul/li[1]/rz-trash-icon/button</option></datalist></td><td></td></tr>
+</tbody></table>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Check that the cart shows the correct total for different items</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>https://rozetka.com.ua/ua/434313032/p434313032<datalist></datalist></td><td></td></tr>
+<tr><td>verifyElementNotPresent</td><td>//rz-main-header/header/div/div/ul/li/button/div<datalist></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p[2]<datalist><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-price__wrap > p</option><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button</option><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p[2]</option></datalist></td><td>price_1_raw</td></tr>
+<tr><td>storeEval</td><td>parseInt(storedVars['price_1_raw'].replace(/[^\d]/g,''), 10)<datalist></datalist></td><td>price_1</td></tr>
+<tr><td>click</td><td>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button<datalist><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[3]/rz-product-buy-btn/rz-buy-button/button</option><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button</option></datalist></td><td></td></tr>
+<tr><td>pause</td><td>500<datalist></datalist></td><td></td></tr>
+<tr><td>verifyElementPresent</td><td>//rz-modal-layout<datalist></datalist></td><td> </td></tr>
+<tr><td>open</td><td>https://rozetka.com.ua/ua/415155651/p415155651<datalist></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p[2]<datalist><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[1]/p[2]</option></datalist></td><td>price_2_raw</td></tr>
+<tr><td>storeEval</td><td>parseInt(storedVars['price_2_raw'].replace(/[^\d]/g,''), 10)<datalist></datalist></td><td>price_2</td></tr>
+<tr><td>click</td><td>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button<datalist><option>#\#scrollArea > div.product-about > div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button</option><option>div.product-about__right > rz-product-main-info > div > div:nth-child(1) > div.product-trade.default-price > div.product-button__buy-group > rz-product-buy-btn > rz-buy-button > button</option><option>rz-product-buy-btn > rz-buy-button > button</option><option>//*[@id="#scrollArea"]/div[1]/div[3]/rz-product-main-info/div/div[1]/div[1]/div[3]/rz-product-buy-btn/rz-buy-button/button</option></datalist></td><td></td></tr>
+<tr><td>pause</td><td>500<datalist></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>//rz-shopping-cart/div/div[2]/div/div/div/span<datalist></datalist></td><td>total_raw</td></tr>
+<tr><td>storeEval</td><td>parseInt(storedVars['total_raw'].replace(/[^\d]/g,''), 10)<datalist></datalist></td><td>total</td></tr>
+<tr><td>verifyText</td><td>//rz-modal-layout/div[2]/rz-shopping-cart/div/div[1]/div[1]/span<datalist><option>body > rz-app-root > rz-modal > rz-modal-layout > div.content.padding > rz-shopping-cart > div > div.cart-header > div.cart-header__select-all > span</option><option>/html/body/rz-app-root/rz-modal/rz-modal-layout/div[2]/rz-shopping-cart/div/div[1]/div[1]/span</option><option>//rz-modal-layout/div[2]/rz-shopping-cart/div/div[1]/div[1]/span</option></datalist></td><td>Вибрано 2 з 2</td></tr>
+<tr><td>verifyEval</td><td>${total} == (${price_1} + ${price_2})<datalist></datalist></td><td>true</td></tr>
+<tr><td>click</td><td>//rz-shopping-cart/div/div[1]/div[2]/rz-popup-menu/button/button<datalist><option>/html/body/rz-app-root/rz-modal/rz-modal-layout/div[2]/rz-shopping-cart/div/div[1]/div[2]/rz-popup-menu/button/button</option><option>//rz-shopping-cart/div/div[1]/div[2]/rz-popup-menu/button/button</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>//*[@id="cdk-overlay-rz-client0"]/div/ul/li/button<datalist><option>//*[@id="cdk-overlay-rz-client0"]/div/ul/li/button</option></datalist></td><td></td></tr>
+</tbody></table>
+</body>
+</html>
